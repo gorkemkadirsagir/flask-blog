@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Yeni Yazı | Kadir'in Blogu{% endblock %}
+{% block content %}
+<section class="form-kart">
+  <h1>Yeni yazı yaz</h1>
+  <form method="post">
+    <label>Başlık<input name="baslik" maxlength="120" required></label>
+    <label>Yazı<textarea name="icerik" rows="10" required></textarea></label>
+    <button type="submit">Yazıyı yayımla</button>
+  </form>
+</section>
+{% endblock %}

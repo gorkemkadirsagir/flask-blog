@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <p class="etiket">KİŞİSEL BLOG</p>
+  <h1>Merhaba, ben Kadir.</h1>
+  <p>Öğrendiklerimi ve ilgi alanlarımı burada paylaşıyorum.</p>
+  {% if session.get('giris_yapti') %}<a class="buton-link" href="{{ url_for('yeni_yazi') }}">+ Yeni yazı yaz</a>{% endif %}
+</section>
+<h2>Yazılarım</h2>
+<section class="liste">
+  {% for yazi in yazilar %}
+  <article class="kart"><p class="tarih">{{ yazi.tarih }}</p><h3>{{ yazi.baslik }}</h3><p>{{ yazi.icerik[:100] }}...</p><a href="{{ url_for('yazi', yazi_id=yazi.id) }}">Yazıyı oku →</a></article>
+  {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Kadir'in Blogu{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="{{ url_for('ana_sayfa') }}">Kadir'in Blogu</a>
+    <nav>
+      <a href="{{ url_for('ana_sayfa') }}">Ana Sayfa</a>
+      {% if session.get('giris_yapti') %}
+        <a href="{{ url_for('yeni_yazi') }}">Yeni Yazı</a>
+        <a href="{{ url_for('cikis') }}">Çıkış</a>
+      {% else %}
+        <a href="{{ url_for('giris') }}">Giriş</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% with mesajlar = get_flashed_messages() %}
+      {% for mesaj in mesajlar %}<p class="uyari">{{ mesaj }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>© 2026 Kadir'in Blogu</footer>
+</body>
+</html>
