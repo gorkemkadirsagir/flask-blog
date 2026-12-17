@@ -26,7 +26,6 @@ def esit(a, b):
 
 YAZI_DOSYASI = Path(__file__).parent / "yazilar.json"
 
-# İlk açılışta örnek yazılar kullanılır. Yeni yazılar yazilar.json dosyasına kaydedilir.
 ornek_yazilar = [
     {"id": 1, "baslik": "Bloguma Hoş Geldin", "tarih": "21 Ekim 2026", "icerik": "Merhaba! Bu benim ilk blog yazım. İlgi alanlarımı ve öğrendiklerimi burada paylaşacağım."},
     {"id": 2, "baslik": "Programlamaya Başlıyorum", "tarih": "21 Ekim 2026", "icerik": "Bu dönem web programlama öğreniyorum. Küçük adımlarla HTML, CSS ve Python çalışıyorum."},
