@@ -2,6 +2,8 @@
 
 Giriş yapıp yazı yayımlayabildiğiniz basit kişisel blog.
 
+![Blog ana sayfası](docs/ekran.png)
+
 ## Özellikler
 
 - Yazı listesi, yazı sayfası ve yeni yazı formu
